@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 🌟 CHANGE HERE: Website Title -->
+    <title>Premium 3D Memory Matrix - Commercial Template</title>
+    <!-- Google Fonts for romantic and modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-rosegold">
+    <!-- 🌟 CHANGE HERE: Main Title and Subtitle -->
+    <header id="hud-header">
+        <h1>OUR CHRONICLES</h1>
+        <div class="subtitle">บันทึกห้วงเวลาแห่งความทรงจำในแบบ 3 มิติ</div>
+    </header>
+
+    <!-- Theme Switcher UI -->
+    <div id="theme-switcher">
+        <div class="theme-title">THEMES</div>
+        <button class="theme-btn active" data-theme="theme-rosegold" style="--btn-color: #e2b4bd;" title="Rose Gold"></button>
+        <button class="theme-btn" data-theme="theme-midnight" style="--btn-color: #64ffda;" title="Midnight Cyan"></button>
+        <button class="theme-btn" data-theme="theme-emerald" style="--btn-color: #d4af37;" title="Emerald Gold"></button>
+    </div>
+
+    <!-- Floating Background Music Control -->
+    <div id="music-container">
+        <div id="music-info">
+            <!-- 🌟 CHANGE HERE: Song Title -->
+            <span class="track-title">SZA - SNOOZE</span>
+            <span class="status-indicator">PAUSED</span>
+        </div>
+        <button id="music-btn">
+            <div class="music-disc">🎵</div>
+        </button>
+    </div>
+    <!-- 🌟 CHANGE HERE: Audio File -->
+    <audio id="bgm" loop>
+        <source src="bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Stardust Background Container -->
+    <div id="stardust-container"></div>
+
+    <!-- 3D Scene Container -->
+    <div id="container"></div>
+
+    <!-- UI Control Menu -->
+    <nav id="menu">
+        <!-- 🌟 CHANGE HERE: Button Labels -->
+        <button id="table">ตาราง</button>
+        <button id="sphere">ทรงกลม</button>
+        <button id="helix">เกลียว</button>
+        <button id="grid">กริด</button>
+        <button id="heart">หัวใจ</button>
+        <button id="auto-spin">หมุนอัตโนมัติ</button>
+    </nav>
+
+    <!-- Background Glow Mask -->
+    <div class="grid-overlay"></div>
+
+    <!-- Interactive Detail Popup Modal -->
+    <div id="memory-modal">
+        <div class="modal-content">
+            <button id="modal-close" class="close-btn" aria-label="Close modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img id="modal-img" src="" alt="Memory preview">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-title"></h2>
+                    <h4 id="modal-date"></h4>
+                    <p id="modal-desc"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Footer -->
+    <footer id="dev-footer">
+        Developed with ❤️ by <a href="https://kimx-wed.vercel.app/" target="_blank" rel="noopener noreferrer">kimx-wed</a>
+    </footer>
+
+    <!-- Three.js and Helper Libraries via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS3DRenderer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TrackballControls.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

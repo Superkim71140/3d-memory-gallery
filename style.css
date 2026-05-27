@@ -1,0 +1,715 @@
+/**
+ * ============================================================================
+ * 🌟 3D MEMORY MATRIX - PREMIUM COMMERCIAL TEMPLATE 🌟
+ * ============================================================================
+ * Beautiful, fully responsive styles powered by CSS Variables.
+ * Customizing themes is incredibly easy!
+ */
+
+/* ----------------------------------------------------------------------------
+   1. 🎨 THEME DEFINITIONS
+   ---------------------------------------------------------------------------- */
+
+/* THEME 1: Rosegold (Default Romantic Pink/Gold) */
+body.theme-rosegold {
+    --bg-color: #0b0708;
+    --gradient-center: rgba(183, 110, 121, 0.15);
+    --gradient-edge: rgba(11, 7, 8, 0.98);
+    --text-main: #ffffff;
+    --primary-color: #e2b4bd;
+    --primary-color-muted: rgba(226, 180, 189, 0.6);
+    --primary-color-dim: rgba(226, 180, 189, 0.3);
+    
+    --secondary-color: #b76e79;
+    --secondary-color-dim: rgba(183, 110, 121, 0.2);
+    --secondary-color-transparent: rgba(183, 110, 121, 0.1);
+    
+    --panel-bg: rgba(15, 10, 12, 0.65);
+    --card-bg: rgba(24, 15, 17, 0.85);
+    --card-overlay-bg: rgba(11, 7, 8, 0.95);
+    --card-overlay-bg-hover: rgba(11, 7, 8, 1);
+    
+    --success-color: #81c784;
+}
+
+/* THEME 2: Midnight (Futuristic Deep Navy Blue / Cyan) */
+body.theme-midnight {
+    --bg-color: #030811;
+    --gradient-center: rgba(10, 25, 47, 0.4);
+    --gradient-edge: rgba(3, 8, 17, 0.98);
+    --text-main: #e6f1ff;
+    --primary-color: #64ffda;
+    --primary-color-muted: rgba(100, 255, 218, 0.6);
+    --primary-color-dim: rgba(100, 255, 218, 0.3);
+    
+    --secondary-color: #0a192f;
+    --secondary-color-dim: rgba(10, 25, 47, 0.4);
+    --secondary-color-transparent: rgba(10, 25, 47, 0.15);
+    
+    --panel-bg: rgba(10, 25, 47, 0.65);
+    --card-bg: rgba(3, 8, 17, 0.85);
+    --card-overlay-bg: rgba(3, 8, 17, 0.95);
+    --card-overlay-bg-hover: rgba(3, 8, 17, 1);
+    
+    --success-color: #64ffda;
+}
+
+/* THEME 3: Emerald (Vintage Dark Green / Soft Gold) */
+body.theme-emerald {
+    --bg-color: #0a100d;
+    --gradient-center: rgba(212, 175, 55, 0.12);
+    --gradient-edge: rgba(10, 16, 13, 0.98);
+    --text-main: #fdfbf7;
+    --primary-color: #d4af37;
+    --primary-color-muted: rgba(212, 175, 55, 0.6);
+    --primary-color-dim: rgba(212, 175, 55, 0.3);
+    
+    --secondary-color: #1e3f20;
+    --secondary-color-dim: rgba(30, 63, 32, 0.4);
+    --secondary-color-transparent: rgba(30, 63, 32, 0.15);
+    
+    --panel-bg: rgba(10, 16, 13, 0.75);
+    --card-bg: rgba(10, 16, 13, 0.85);
+    --card-overlay-bg: rgba(10, 16, 13, 0.95);
+    --card-overlay-bg-hover: rgba(10, 16, 13, 1);
+    
+    --success-color: #a8d5ba;
+}
+
+/* ----------------------------------------------------------------------------
+   2. GLOBAL STYLES
+   ---------------------------------------------------------------------------- */
+
+/* Reset and General Styles */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    font-family: 'Sarabun', 'Montserrat', sans-serif;
+    color: var(--text-main);
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color 0.8s ease;
+}
+
+/* Background Glow Overlay */
+.grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, var(--gradient-center) 0%, var(--gradient-edge) 80%);
+    z-index: -1;
+    pointer-events: none;
+    transition: background 0.8s ease;
+}
+
+/* Stardust Particle Background */
+#stardust-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.stardust {
+    position: absolute;
+    background: var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color-muted);
+    opacity: 0;
+    animation: floatUp 15s linear infinite;
+    transition: background 0.8s, box-shadow 0.8s;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    20% { opacity: 0.8; transform: translateY(80vh) scale(1); }
+    80% { opacity: 0.8; transform: translateY(20vh) scale(1); }
+    100% { transform: translateY(0) scale(0); opacity: 0; }
+}
+
+/* ----------------------------------------------------------------------------
+   3. UI COMPONENTS
+   ---------------------------------------------------------------------------- */
+
+/* HUD Header Title */
+#hud-header {
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    text-align: center;
+    z-index: 100;
+    pointer-events: none;
+}
+
+#hud-header h1 {
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color-dim), 0 0 20px var(--secondary-color-dim);
+    animation: pulsateGlow 4s ease-in-out infinite alternate;
+    transition: color 0.8s ease, text-shadow 0.8s ease;
+}
+
+#hud-header .subtitle {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: var(--primary-color-muted);
+    margin-top: 8px;
+    font-weight: 300;
+    transition: color 0.8s ease;
+}
+
+@keyframes pulsateGlow {
+    0% { text-shadow: 0 0 8px var(--primary-color-dim), 0 0 15px var(--secondary-color-transparent); }
+    100% { text-shadow: 0 0 15px var(--primary-color-muted), 0 0 30px var(--secondary-color-dim); }
+}
+
+/* Theme Switcher UI Widget */
+#theme-switcher {
+    position: fixed;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel-bg);
+    padding: 15px 10px;
+    border-radius: 30px;
+    border: 1px solid var(--primary-color-dim);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.5s ease;
+}
+
+.theme-title {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--primary-color-muted);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    margin-bottom: 10px;
+}
+
+.theme-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background-color: var(--btn-color);
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+.theme-btn:hover {
+    transform: scale(1.15);
+}
+
+.theme-btn.active {
+    border: 2px solid #fff;
+    transform: scale(1.2);
+    box-shadow: 0 0 12px var(--btn-color);
+}
+
+/* Floating Music Player Dashboard */
+#music-container {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--panel-bg);
+    border: 1px solid var(--primary-color-dim);
+    padding: 8px 16px;
+    border-radius: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.5s ease;
+}
+
+#music-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+#music-info .track-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--primary-color);
+    transition: color 0.5s ease;
+}
+
+#music-info .status-indicator {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 600;
+    color: var(--primary-color-muted);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+#music-container.playing .status-indicator {
+    color: var(--success-color);
+    animation: pulseActiveBGM 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulseActiveBGM {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+/* Circular Music Vinyl Toggle Button */
+#music-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #140f10;
+    border: 1.5px solid var(--primary-color-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 8px var(--secondary-color-transparent);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#music-btn:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 12px var(--primary-color-dim);
+}
+
+.music-disc {
+    font-size: 1.1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#music-container.playing .music-disc {
+    animation: spinDisk 5s linear infinite;
+}
+
+@keyframes spinDisk {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ----------------------------------------------------------------------------
+   4. 3D ELEMENTS
+   ---------------------------------------------------------------------------- */
+
+/* 3D Scene Container */
+#container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* 3D Memory Card Styles */
+.element {
+    width: 140px;
+    height: 180px;
+    box-sizing: border-box;
+    cursor: pointer;
+    perspective: 800px;
+    will-change: transform, opacity;
+}
+
+.element-inner {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid var(--primary-color-dim);
+    box-shadow: 0 0 10px var(--secondary-color-transparent);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: var(--card-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    will-change: transform;
+    animation: breathingCard 6s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Staggered Floating Idle Animation */
+@keyframes breathingCard {
+    0%, 100% {
+        transform: translateY(0) rotateY(0deg);
+        box-shadow: 0 0 10px var(--secondary-color-transparent);
+    }
+    50% {
+        transform: translateY(-8px) rotateY(2deg);
+        box-shadow: 0 4px 18px var(--primary-color-dim);
+    }
+}
+
+.element-inner:hover {
+    transform: scale(1.12) translateZ(15px) !important;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 25px var(--primary-color-muted), 0 5px 15px rgba(0,0,0,0.5);
+    animation-play-state: paused;
+}
+
+/* Elegant Text Overlay inside Card */
+.element-overlay {
+    background: linear-gradient(to top, var(--card-overlay-bg) 0%, var(--card-bg) 60%, transparent 100%);
+    padding: 12px 10px 8px 10px;
+    width: 100%;
+    box-sizing: border-box;
+    pointer-events: none;
+    transition: background 0.3s;
+}
+
+.element-inner:hover .element-overlay {
+    background: linear-gradient(to top, var(--card-overlay-bg-hover) 0%, var(--panel-bg) 75%, transparent 100%);
+}
+
+.element .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.element .date {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.65rem;
+    color: var(--primary-color-muted);
+    margin-top: 3px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+/* Footer Control Menu Styling */
+#menu {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+    background: var(--panel-bg);
+    padding: 8px 18px;
+    border-radius: 4px;
+    border: 1px solid var(--primary-color-dim);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.5s ease;
+}
+
+/* Menu Cyber-Romantic Buttons */
+#menu button {
+    background: transparent;
+    border: 1px solid var(--primary-color-dim);
+    color: var(--primary-color-muted);
+    padding: 10px 22px;
+    font-family: 'Sarabun', 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+#menu button:hover {
+    background: var(--secondary-color-transparent);
+    color: var(--text-main);
+    border-color: var(--primary-color-muted);
+    box-shadow: 0 0 10px var(--secondary-color-dim);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+}
+
+#menu button.active {
+    background: var(--primary-color-dim);
+    color: var(--text-main);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px var(--primary-color-dim);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+#menu button:active {
+    transform: scale(0.95);
+}
+
+/* ----------------------------------------------------------------------------
+   5. MODAL POPUP
+   ---------------------------------------------------------------------------- */
+
+/* Detail Popup / Modal Styling */
+#memory-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#memory-modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--card-overlay-bg);
+    border: 1px solid var(--primary-color-muted);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 25px var(--primary-color-dim);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+    padding: 25px;
+    box-sizing: border-box;
+    transform: scale(0.85);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+}
+
+#memory-modal.active .modal-content {
+    transform: scale(1);
+}
+
+/* Close button inside modal */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--primary-color-muted);
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    outline: none;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: var(--text-main);
+    transform: scale(1.1);
+}
+
+.modal-body {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.modal-image-container {
+    flex: 1.2;
+    max-height: 450px;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid var(--primary-color-dim);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    background: #140f10;
+}
+
+#modal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.modal-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin: 0 0 8px 0;
+    color: var(--text-main);
+    font-weight: 700;
+    border-bottom: 1px solid var(--primary-color-dim);
+    padding-bottom: 10px;
+}
+
+#modal-date {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.85rem;
+    color: var(--primary-color-muted);
+    margin: 0 0 18px 0;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#modal-desc {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-main);
+    opacity: 0.85;
+    margin: 0;
+    font-weight: 300;
+}
+
+/* ----------------------------------------------------------------------------
+   6. FOOTER
+   ---------------------------------------------------------------------------- */
+
+#dev-footer {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1005;
+    font-size: 0.75rem;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary-color-muted);
+    letter-spacing: 1px;
+    text-align: center;
+    pointer-events: auto;
+}
+
+#dev-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    font-weight: 600;
+}
+
+#dev-footer a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px var(--primary-color-muted);
+}
+
+#dev-footer a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1px;
+    background-color: #ffffff;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px var(--primary-color-muted);
+}
+
+#dev-footer a:hover::after {
+    width: 100%;
+}
+
+/* Responsive UI adjustments */
+@media (max-width: 768px) {
+    #hud-header h1 {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+    #hud-header .subtitle {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+    #music-container {
+        top: auto;
+        bottom: 155px;
+        right: 50%;
+        transform: translateX(50%);
+        padding: 6px 12px;
+        gap: 8px;
+    }
+    #music-info .track-title {
+        font-size: 0.65rem;
+    }
+    #music-info .status-indicator {
+        font-size: 0.45rem;
+    }
+    #music-btn {
+        width: 34px;
+        height: 34px;
+    }
+    .music-disc {
+        font-size: 0.9rem;
+    }
+    .modal-body {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .modal-image-container {
+        width: 100%;
+        max-height: 250px;
+    }
+    .modal-content {
+        padding: 20px;
+        width: 95%;
+    }
+    #modal-title {
+        font-size: 1.4rem;
+    }
+    #menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 90%;
+        bottom: 30px;
+        gap: 8px;
+        padding: 6px 12px;
+    }
+    #dev-footer {
+        bottom: 8px;
+        font-size: 0.65rem;
+    }
+    #menu button {
+        padding: 8px 14px;
+        font-size: 0.75rem;
+    }
+    #theme-switcher {
+        left: 10px;
+        padding: 10px 8px;
+    }
+    .theme-btn {
+        width: 20px;
+        height: 20px;
+    }
+}
